@@ -116,13 +116,13 @@ def setlang(oldlang):
     nj,index = cFNL([neeja,"A",0,0,"> ",jalijst+neelijst+quitlijst])
     if nj in quitlijst:
         exit()
-    elif nj in neelijst+jalijst:
+    if index in range(len(neeja)):
         with open("adjustables.py","r") as a:
             regels = a.readlines()
         with open("adjustables.py","w") as a:
             for r in regels:
                 if r[:8] == "picklang":
-                    if nj in neelijst:
+                    if index == 0:
                         r = "picklang = \"N\"\n"
                     else:
                         r = "picklang = \"Y\"\n"
@@ -774,13 +774,13 @@ In keuzelijsten:
         return
     elif nj.lower() in manmpv:
         subprocess.run(["man", "mpv"])
-    elif nj in neelijst+jalijst:
+    if index in range(len(neeja)):
         with open("adjustables.py","r") as a:
             regels = a.readlines()
         with open("adjustables.py","w") as a:
             for r in regels:
                 if r[:8] == "showhelp":
-                    if nj in neelijst:
+                    if index == 0:
                         r = "showhelp = \"N\"\n"
                     else:
                         r = "showhelp = \"Y\"\n"
